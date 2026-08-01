@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Master Dashboard</title>
+  <link rel="stylesheet" href="css/all.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Motivational Popup Modal -->
+  <div id="motivationModal" class="modal">
+    <div class="modal-content animate-pop">
+      <div class="modal-icon"><i class="fas fa-trophy"></i></div>
+      <h2 id="motivationTitle">Great Job! 🎉</h2>
+      <p id="motivationText">Another step closer to your goals. Keep going!</p>
+      <button id="closeModal">Keep it up!</button>
+    </div>
+  </div>
+
+  <div class="dashboard-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <i class="fas fa-check-double"></i>
+        <h2>TaskFlow</h2>
+      </div>
+      <nav class="nav-menu">
+        <button class="nav-btn active" data-filter="all"><i class="fas fa-list"></i> All Tasks</button>
+        <button class="nav-btn" data-filter="Study"><i class="fas fa-graduation-cap"></i> Study</button>
+        <button class="nav-btn" data-filter="Work"><i class="fas fa-briefcase"></i> Work</button>
+        <button class="nav-btn" data-filter="Personal"><i class="fas fa-user-clock"></i> Personal</button>
+      </nav>
+      <div class="theme-toggle-container">
+        <span>Dark Mode</span>
+        <div class="theme-toggle">
+          <input type="checkbox" id="darkMode">
+          <label for="darkMode">
+            <i class="fas fa-sun"></i>
+            <i class="fas fa-moon"></i>
+          </label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Banner Header -->
+      <header class="header-banner">
+        <div>
+          <h1>Hello Rawan! 👋</h1>
+          <p>Let's make today productive and reach your goals.</p>
+        </div>
+      </header>
+
+      <!-- Stats Counters Grid -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <i class="fas fa-tasks icon-total"></i>
+          <div>
+            <h3 id="statTotal">0</h3>
+            <p>Total Tasks</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <i class="fas fa-check-circle icon-completed"></i>
+          <div>
+            <h3 id="statCompleted">0</h3>
+            <p>Completed</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <i class="fas fa-hourglass-half icon-pending"></i>
+          <div>
+            <h3 id="statPending">0</h3>
+            <p>Pending</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Suggestions Section -->
+      <section class="suggestions-section">
+        <h3><i class="fas fa-lightbulb"></i> Quick Task Suggestions</h3>
+        <div class="suggestion-buttons">
+          <button class="sug-btn" data-task="Study for 45 mins" data-cat="Study">+ 📚 Study for 45 mins</button>
+          <button class="sug-btn" data-task="Review Lecture Notes" data-cat="Study">+ 📝 Review Notes</button>
+          <button class="sug-btn" data-task="Drink Water & Stretch" data-cat="Personal">+ 💧 Drink Water & Stretch</button>
+          <button class="sug-btn" data-task="Organize Workspace" data-cat="Work">+ 🧹 Organize Workspace</button>
+        </div>
+      </section>
+
+      <!-- Feedback Alerts -->
+      <div id="errorMsg" class="alert error-msg">Please enter a task title!</div>
+      <div id="successMsg" class="alert success-msg">Task added successfully!</div>
+
+      <!-- Add New Task Form -->
+      <section class="add-task-card">
+        <h3>Add New Task</h3>
+        <div class="input-form">
+          <input type="text" id="taskInput" placeholder="What needs to be done?" autocomplete="off">
+          <select id="categorySelect">
+            <option value="Study">📚 Study</option>
+            <option value="Work">💼 Work</option>
+            <option value="Personal">🏠 Personal</option>
+          </select>
+          <button id="addButton"><i class="fas fa-plus"></i> Add Task</button>
+        </div>
+      </section>
+
+      <!-- Task List Container -->
+      <section class="tasks-section">
+        <ul id="taskList">
+          <!-- Dynamic Task Items -->
+        </ul>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
